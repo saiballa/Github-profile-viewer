@@ -35,6 +35,13 @@ const Home:React.FC=()=>{
             setUserRepoList([...repoListData?.data]);
             setLoader(false);
         } catch (error) {
+            setUserRepoList([]);
+            setUserData({
+                name:null,
+                avatar_url:null,
+                followers:null,
+                bio:null,
+            })
             setLoader(false);
             setError(true);
             console.log(error);
